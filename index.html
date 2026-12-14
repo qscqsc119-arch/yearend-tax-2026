@@ -6,35 +6,39 @@
 <title>2026 아기집 연말정산 TOP3</title>
 <style>
   :root {
-    --bg: #FAF7F2;
+    --bg: #F6F4EF;
     --card: #FFFFFF;
-    --ink: #1C2434;
-    --muted: #5A6475;
-    --line: #E8E1D5;
-    --accent: #E05A47;
-    --accent-soft: #FDF0ED;
-    --teal: #1E7A6D;
-    --teal-soft: #E9F5F2;
-    --amber: #B96C11;
-    --amber-soft: #FEF5E6;
-    --navy: #1E3356;
-    --shadow: 0 6px 20px rgba(28, 36, 52, 0.06);
+    --soft: #F9F7F3;
+    --ink: #171F2E;
+    --muted: #5C6678;
+    --line: #E6E0D4;
+    --red: #E04F3E;
+    --red-soft: #FDF0EE;
+    --teal: #127E6F;
+    --teal-soft: #E8F6F3;
+    --amber: #C46D0A;
+    --amber-soft: #FFF5E5;
+    --navy: #1B3156;
+    --navy-soft: #EDF2FA;
+    --shadow: 0 8px 24px rgba(23, 31, 46, 0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #131720;
-      --card: #1C2230;
-      --ink: #F2F4F8;
-      --muted: #A3AEC2;
-      --line: #2C3446;
-      --accent: #FF7A66;
-      --accent-soft: rgba(255, 122, 102, 0.14);
-      --teal: #49C5B3;
-      --teal-soft: rgba(73, 197, 179, 0.14);
-      --amber: #F5B04C;
-      --amber-soft: rgba(245, 176, 76, 0.14);
-      --navy: #D5E2FA;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --bg: #11151E;
+      --card: #1A202D;
+      --soft: #222938;
+      --ink: #F3F5FA;
+      --muted: #A6B1C4;
+      --line: #2C3548;
+      --red: #FF7868;
+      --red-soft: rgba(255, 120, 104, 0.14);
+      --teal: #44CBB7;
+      --teal-soft: rgba(68, 203, 183, 0.14);
+      --amber: #F5B24C;
+      --amber-soft: rgba(245, 178, 76, 0.14);
+      --navy: #D7E4FF;
+      --navy-soft: rgba(141, 175, 240, 0.14);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,356 +46,566 @@
     background: var(--bg);
     color: var(--ink);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
   }
   .wrap {
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
-  }
-  .hero {
-    background: linear-gradient(135deg, #1E3356 0%, #2C4A7A 100%);
-    color: #FFFFFF;
-    border-radius: 22px;
-    padding: 24px 20px;
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
-  }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.16);
-    color: #FFE4B5;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-    letter-spacing: -0.2px;
-  }
-  .hero h1 {
-    font-size: 23px;
-    font-weight: 800;
-    line-height: 1.3;
-    letter-spacing: -0.5px;
-    margin-bottom: 8px;
-  }
-  .hero p {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.88);
-  }
-  .deadline-strip {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 16px;
-  }
-  .dl-box {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 14px;
-    padding: 10px 12px;
-  }
-  .dl-box strong {
-    display: block;
-    font-size: 15px;
-    color: #FFD37D;
-  }
-  .dl-box span {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.9);
+    padding: 16px 14px calc(44px + env(safe-area-inset-bottom));
   }
 
-  .calc-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 18px;
+  /* HERO */
+  .hero {
+    background: linear-gradient(145deg, #162947 0%, #244270 100%);
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 24px 20px 20px;
     box-shadow: var(--shadow);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-  .calc-title {
-    font-size: 16px;
-    font-weight: 800;
-    margin-bottom: 4px;
-    display: flex;
+  .hero-top {
+    display: inline-flex;
     align-items: center;
     gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFE3A8;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.32;
+    letter-spacing: -0.6px;
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: #FFD166;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.55;
+  }
+
+  /* DEADLINE TIMELINE */
+  .timeline {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 14px 12px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .tl-node strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 900;
+    color: #FFD166;
+    margin-bottom: 2px;
+  }
+  .tl-node span {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.35;
+  }
+  .tl-arrow {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 900;
+  }
+
+  /* COMMON CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card.done {
+    opacity: 0.65;
+  }
+
+  /* CALCULATOR */
+  .calc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .calc-head h2 {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
   }
   .calc-sub {
     font-size: 13px;
     color: var(--muted);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .preset-row {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
     gap: 6px;
     margin-bottom: 12px;
   }
+  @media (max-width: 480px) {
+    .preset-row { grid-template-columns: repeat(3, 1fr); }
+  }
   .preset-btn {
-    border: 1px solid var(--line);
-    background: var(--bg);
+    border: 1.5px solid var(--line);
+    background: var(--soft);
     color: var(--ink);
     font-size: 13px;
-    font-weight: 700;
-    padding: 7px 11px;
-    border-radius: 10px;
+    font-weight: 800;
+    padding: 9px 4px;
+    border-radius: 12px;
     cursor: pointer;
     transition: all 0.15s ease;
   }
   .preset-btn.active {
-    background: var(--accent);
+    background: var(--red);
     color: #FFFFFF;
-    border-color: var(--accent);
+    border-color: var(--red);
   }
-  .salary-input-row {
+  .salary-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 14px;
     margin-bottom: 14px;
   }
-  .salary-input-row label {
+  .salary-row label {
     font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .salary-input-row input {
-    width: 110px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 15px;
     font-weight: 800;
+    color: var(--muted);
+  }
+  .salary-row input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 900;
     text-align: right;
+    outline: none;
   }
-  .salary-input-row span {
+  .salary-row span {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 800;
   }
-  .calc-results {
+  .calc-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
-  @media (max-width: 560px) {
-    .calc-results { grid-template-columns: 1fr; }
+  @media (max-width: 540px) {
+    .calc-grid { grid-template-columns: 1fr; }
   }
-  .res-box {
-    background: var(--bg);
-    border-radius: 14px;
-    padding: 12px;
+  .stat-pill {
+    background: var(--soft);
     border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
   }
-  .res-label {
+  .stat-pill .k {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--muted);
     margin-bottom: 2px;
   }
-  .res-val {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: -0.3px;
+  .stat-pill .v {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--red);
+    letter-spacing: -0.4px;
   }
-  .res-desc {
+  .stat-pill .d {
     font-size: 12px;
     color: var(--muted);
     margin-top: 2px;
   }
 
-  .step-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 20px 18px;
-    box-shadow: var(--shadow);
-    margin-bottom: 16px;
-  }
-  .step-card.done {
-    opacity: 0.72;
-  }
-  .step-head {
+  /* STEP HEADER */
+  .step-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
     margin-bottom: 12px;
   }
-  .step-tag {
-    display: inline-block;
+  .step-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #FFFFFF;
+  }
+  .bg-red { background: var(--red); }
+  .bg-teal { background: var(--teal); }
+  .bg-amber { background: var(--amber); }
+
+  .dl-chip {
     font-size: 12px;
     font-weight: 800;
     padding: 4px 10px;
-    border-radius: 8px;
-    margin-bottom: 6px;
+    border-radius: 999px;
   }
-  .tag-red { background: var(--accent-soft); color: var(--accent); }
-  .tag-teal { background: var(--teal-soft); color: var(--teal); }
-  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+  .chip-red { background: var(--red-soft); color: var(--red); }
+  .chip-teal { background: var(--teal-soft); color: var(--teal); }
+  .chip-amber { background: var(--amber-soft); color: var(--amber); }
 
-  .step-head h2 {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
-    line-height: 1.35;
+  .step-title {
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.32;
+    letter-spacing: -0.5px;
   }
-  .check-pill {
+  .check-btn {
     flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
     border: 1.5px solid var(--line);
-    background: var(--bg);
+    background: var(--soft);
     color: var(--ink);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 7px 12px;
     border-radius: 999px;
     cursor: pointer;
   }
-  .check-pill.checked {
+  .check-btn.checked {
     background: var(--teal);
     border-color: var(--teal);
     color: #FFFFFF;
   }
 
-  .easy-box {
-    background: var(--bg);
+  /* ONE-LINE SUMMARY */
+  .tldr {
+    background: var(--navy-soft);
     border-radius: 14px;
     padding: 13px 14px;
-    margin-bottom: 12px;
-    font-size: 14.5px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.55;
+    margin-bottom: 16px;
   }
-  .easy-box strong { color: var(--navy); }
 
-  .compare-bars {
+  /* SECTION SUB-LABEL */
+  .sub-label {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+    margin: 16px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* INFOGRAPHIC 1: GAUGE TRACK */
+  .gauge-wrap {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .gauge-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .g-zone {
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .g-zone.left {
+    background: var(--card);
+    border: 1.5px dashed var(--line);
+  }
+  .g-zone.right {
+    background: var(--teal-soft);
+    border: 2px solid var(--teal);
+  }
+  .g-zone .pct {
+    font-size: 22px;
+    font-weight: 900;
+    display: block;
+    line-height: 1.2;
+  }
+  .g-zone.right .pct { color: var(--teal); }
+  .g-zone .who {
+    font-size: 13px;
+    font-weight: 800;
+    display: block;
+    margin-top: 2px;
+  }
+  .g-zone .cap {
+    font-size: 11.5px;
+    color: var(--muted);
+    display: block;
+    margin-top: 3px;
+  }
+  .gauge-rule {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    padding-top: 4px;
+  }
+
+  /* PATH CHIPS */
+  .path-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .p-chip {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .p-chip.end {
+    background: var(--navy);
+    color: var(--card);
+    border-color: var(--navy);
+  }
+  .p-arr {
+    color: var(--muted);
+    font-weight: 900;
+    font-size: 12px;
+  }
+
+  /* INFOGRAPHIC 2: DONATION FLOW */
+  .flow-diagram {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: stretch;
+    gap: 6px;
+  }
+  @media (max-width: 520px) {
+    .flow-diagram {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .flow-sep { transform: rotate(90deg); }
+  }
+  .f-node {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .f-node.win {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal);
+  }
+  .f-node .ico { font-size: 20px; display: block; margin-bottom: 4px; }
+  .f-node strong { display: block; font-size: 15px; font-weight: 900; }
+  .f-node.win strong { color: var(--teal); }
+  .f-node span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .flow-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--muted);
+  }
+
+  /* O / X SPLIT */
+  .ox-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin: 12px 0;
+    margin-top: 10px;
   }
-  .bar-item {
-    background: var(--bg);
-    border-radius: 12px;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
+  @media (max-width: 480px) {
+    .ox-grid { grid-template-columns: 1fr; }
   }
-  .bar-item.win {
-    border-color: var(--teal);
-    background: var(--teal-soft);
-  }
-  .bar-item .rate {
-    font-size: 20px;
-    font-weight: 800;
-    display: block;
-  }
-  .bar-item.win .rate { color: var(--teal); }
-  .bar-item span { font-size: 12.5px; color: var(--muted); }
-
-  .flow-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 12px 0;
-    text-align: center;
-  }
-  .flow-box {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 8px;
-  }
-  .flow-box.plus {
-    background: var(--teal-soft);
-    border-color: var(--teal);
-  }
-  .flow-box strong {
-    display: block;
-    font-size: 15px;
-    margin-bottom: 2px;
-  }
-  .flow-box span {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .warn-box {
-    background: var(--accent-soft);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 11px 13px;
+  .ox-box {
+    border-radius: 14px;
+    padding: 13px;
     font-size: 13.5px;
-    margin-top: 10px;
+    line-height: 1.55;
   }
-  .warn-box strong {
-    color: var(--accent);
+  .ox-box.ok {
+    background: var(--teal-soft);
+    border: 1px solid rgba(18, 126, 111, 0.25);
+  }
+  .ox-box.no {
+    background: var(--red-soft);
+    border: 1px solid rgba(224, 79, 62, 0.25);
+  }
+  .ox-box strong {
     display: block;
-    margin-bottom: 3px;
-  }
-
-  .path-box {
-    font-size: 13px;
-    color: var(--muted);
-    background: var(--bg);
-    border: 1px dashed var(--line);
-    border-radius: 10px;
-    padding: 9px 12px;
-    margin-top: 10px;
-  }
-
-  .bullet-list {
-    list-style: none;
-    margin-top: 8px;
-  }
-  .bullet-list li {
-    position: relative;
-    padding-left: 16px;
-    font-size: 14px;
+    font-size: 13.5px;
     margin-bottom: 6px;
   }
-  .bullet-list li::before {
-    content: "•";
-    position: absolute;
-    left: 2px;
-    color: var(--accent);
-    font-weight: 800;
+  .ox-box.ok strong { color: var(--teal); }
+  .ox-box.no strong { color: var(--red); }
+
+  /* INFOGRAPHIC 3: TIMELINE & SPLIT */
+  .date-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ds-box {
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .ds-box.this-yr {
+    background: var(--amber-soft);
+    border: 1.5px solid var(--amber);
+  }
+  .ds-box.next-yr {
+    background: var(--soft);
+    border: 1px solid var(--line);
+  }
+  .ds-box strong { display: block; font-size: 14.5px; font-weight: 900; }
+  .ds-box.this-yr strong { color: var(--amber); }
+  .ds-box span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  .formula-box {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .formula-main {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .formula-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .leave-card {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .leave-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+  }
+  .leave-row + .leave-row {
+    border-top: 1px dashed var(--line);
+  }
+  .leave-ico {
+    font-size: 18px;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+  .leave-txt {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .leave-txt strong { color: var(--navy); }
+
+  /* WARN CALLOUT */
+  .warn {
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .warn strong {
+    color: var(--red);
+    display: block;
+    margin-bottom: 3px;
   }
 
   .footer {
     text-align: center;
     font-size: 12.5px;
     color: var(--muted);
-    margin-top: 22px;
-    line-height: 1.6;
+    margin-top: 18px;
+    line-height: 1.7;
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <!-- HERO -->
   <section class="hero">
-    <span class="hero-badge">2026년 귀속 · 아기 키우는 집 전용</span>
-    <h1>연말정산은 1월인데,<br>준비는 12월 31일까지!</h1>
-    <p>어려운 세금 용어는 다 뺐어요. 해 넘어가기 전에 딱 3가지만 체크하세요.</p>
-    <div class="deadline-strip">
-      <div class="dl-box">
-        <strong>12월 18일(금) 마감</strong>
-        <span>홈택스 미리보기 & 카드 점검</span>
+    <div class="hero-top">👶 2026년 귀속 · 아기 키우는 집 전용</div>
+    <h1>연말정산은 1월인데,<br>준비는 <em>12월 31일</em>까지!</h1>
+    <p class="hero-sub">
+      어려운 세금 용어는 다 뺐어요.<br>
+      해 넘어가기 전에 딱 3가지만 그림으로 확인하세요.
+    </p>
+    <div class="timeline">
+      <div class="tl-node">
+        <strong>12월 18일(금)</strong>
+        <span>홈택스 미리보기 마감<br>체크카드 갈아타기</span>
       </div>
-      <div class="dl-box">
-        <strong>12월 31일(목) 마감</strong>
-        <span>고향사랑기부 & 올해분 결제</span>
+      <div class="tl-arrow">➜</div>
+      <div class="tl-node">
+        <strong>12월 31일(목)</strong>
+        <span>고향사랑기부 마감<br>조리원비 올해분 결제</span>
       </div>
     </div>
   </section>
 
-  <section class="calc-card">
-    <div class="calc-title">🧮 우리 집 기준 1초 계산기</div>
-    <div class="calc-sub">내 연봉(세전)을 누르면 내가 넘겨야 할 기준 금액이 바로 나와요.</div>
+  <!-- 1초 계산기 -->
+  <section class="card">
+    <div class="calc-head">
+      <h2>🧮 내 연봉 기준 1초 계산기</h2>
+    </div>
+    <p class="calc-sub">내 세전 연봉을 누르면 내가 넘겨야 할 금액이 바로 나와요.</p>
+
     <div class="preset-row" id="presetRow">
       <button class="preset-btn" data-val="3000">3,000만</button>
       <button class="preset-btn active" data-val="4000">4,000만</button>
@@ -400,118 +614,215 @@
       <button class="preset-btn" data-val="7000">7,000만</button>
       <button class="preset-btn" data-val="8500">8,500만</button>
     </div>
-    <div class="salary-input-row">
+
+    <div class="salary-row">
       <label for="salaryInput">직접 입력</label>
       <input id="salaryInput" type="number" value="4000" min="1000" max="30000" step="100">
       <span>만 원</span>
     </div>
-    <div class="calc-results">
-      <div class="res-box">
-        <div class="res-label">카드·현금 25% 기준</div>
-        <div class="res-val" id="cardThreshold">1,000만 원</div>
-        <div class="res-desc">이 금액 넘겼으면 체크카드 쓰기</div>
+
+    <div class="calc-grid">
+      <div class="stat-pill">
+        <div class="k">💳 카드·현금 25% 기준</div>
+        <div class="v" id="cardThreshold">1,000만 원</div>
+        <div class="d">이 금액 넘겼으면 체크카드 쓰기</div>
       </div>
-      <div class="res-box">
-        <div class="res-label">아기 수 카드 공제 한도</div>
-        <div class="res-val" id="cardLimit">350만 / 400만</div>
-        <div class="res-desc" id="cardLimitDesc">자녀 1명 350만 · 2명 400만</div>
+      <div class="stat-pill">
+        <div class="k">👶 아기 수 카드 한도</div>
+        <div class="v" id="cardLimit">350만 / 400만</div>
+        <div class="d" id="cardLimitDesc">연봉 7천 이하: 1명 350 · 2명 400</div>
       </div>
-      <div class="res-box">
-        <div class="res-label">조리원·병원비 3% 기준</div>
-        <div class="res-val" id="medThreshold">120만 원</div>
-        <div class="res-desc">이 금액 넘긴 돈부터 15% 환급</div>
+      <div class="stat-pill">
+        <div class="k">🏥 조리원·병원비 3%</div>
+        <div class="v" id="medThreshold">120만 원</div>
+        <div class="d">이 금액 넘긴 돈부터 15% 환급</div>
       </div>
     </div>
   </section>
 
-  <article class="step-card" id="card1">
-    <div class="step-head">
+  <!-- STEP 1 -->
+  <article class="card" id="card1">
+    <div class="step-top">
       <div>
-        <span class="step-tag tag-red">12월 18일(금) 마감</span>
-        <h2>① 홈택스 열어보고 체크카드로 갈아타기</h2>
+        <div class="step-badge-row">
+          <span class="num-badge bg-red">1</span>
+          <span class="dl-chip chip-red">12월 18일(금) 마감</span>
+        </div>
+        <h2 class="step-title">홈택스 열어보고<br>체크카드로 갈아타기</h2>
       </div>
-      <button class="check-pill" onclick="toggleDone('card1', this)">✓ 완료</button>
+      <button class="check-btn" onclick="toggleDone('card1', this)">✓ 완료</button>
     </div>
-    <div class="easy-box">
-      1년 동안 쓴 카드·현금영수증 합계가 <strong>내 연봉의 25%</strong>를 이미 넘겼다면, 남은 12월은 신용카드 대신 <strong>체크카드나 현금영수증</strong>을 쓰는 게 돌려받는 비율이 2배예요!
+
+    <div class="tldr">
+      올해 카드·현금을 <strong>연봉의 25%</strong>보다 많이 썼다면,<br>
+      남은 12월엔 체크카드·현금영수증이 <strong>2배 더 유리</strong>해요!
     </div>
-    <div class="compare-bars">
-      <div class="bar-item">
-        <span class="rate">15%</span>
-        <strong>신용카드</strong><br>
-        <span>25% 넘기기 전엔 상관없음</span>
+
+    <div class="sub-label">📊 한눈에 보는 공제율 차이</div>
+    <div class="gauge-wrap">
+      <div class="gauge-bar">
+        <div class="g-zone left">
+          <span class="pct">15%</span>
+          <span class="who">신용카드</span>
+          <span class="cap">연봉 25% 채우기 전</span>
+        </div>
+        <div class="g-zone right">
+          <span class="pct">30% (2배!)</span>
+          <span class="who">체크카드 · 현금영수증</span>
+          <span class="cap">25% 넘겼다면 남은 12월 추천</span>
+        </div>
       </div>
-      <div class="bar-item win">
-        <span class="rate">30%</span>
-        <strong>체크카드 · 현금영수증</strong><br>
-        <span>25% 넘겼다면 남은 12월 추천!</span>
+      <div class="gauge-rule">
+        📌 기준 넘겼는지는 <strong>홈택스 미리보기</strong>에서 10초 만에 확인!
       </div>
     </div>
-    <div class="path-box">
-      📱 <strong>확인 경로</strong>: 홈택스 앱/웹 → 장려금·연말정산·기부금 → 편리한 연말정산 → <strong>연말정산 미리보기</strong>
+
+    <div class="sub-label">📱 홈택스 확인 순서</div>
+    <div class="path-chips">
+      <span class="p-chip">홈택스 앱·웹</span>
+      <span class="p-arr">›</span>
+      <span class="p-chip">장려금·연말정산·기부금</span>
+      <span class="p-arr">›</span>
+      <span class="p-chip">편리한 연말정산</span>
+      <span class="p-arr">›</span>
+      <span class="p-chip end">연말정산 미리보기</span>
     </div>
-    <div class="warn-box">
+
+    <div class="warn">
       <strong>⚠️ 이럴 땐 안 바꿔도 돼요</strong>
-      미리보기에서 올해 공제 한도(연봉 7천 이하 자녀 1명 350만 / 2명 400만, 초과 시 275만 / 300만)를 이미 꽉 채웠거나, 아직 25% 기준을 못 넘겼다면 체크카드로 바꿔도 추가 공제가 없습니다.
+      미리보기에서 공제 한도(7천 이하 1명 350만·2명 400만 / 초과 275만·300만)를 <strong>이미 꽉 채웠거나</strong>,<br>
+      아직 연봉 25%를 못 채웠다면 바꿔도 추가 혜택이 없어요.
     </div>
   </article>
 
-  <article class="step-card" id="card2">
-    <div class="step-head">
+  <!-- STEP 2 -->
+  <article class="card" id="card2">
+    <div class="step-top">
       <div>
-        <span class="step-tag tag-teal">12월 31일(목) 마감</span>
-        <h2>② 돈 버는 사람 이름으로 10만 원 기부하기</h2>
+        <div class="step-badge-row">
+          <span class="num-badge bg-teal">2</span>
+          <span class="dl-chip chip-teal">12월 31일(목) 마감</span>
+        </div>
+        <h2 class="step-title">돈 버는 사람 이름으로<br>10만 원 기부하고 13만 원 받기</h2>
       </div>
-      <button class="check-pill" onclick="toggleDone('card2', this)">✓ 완료</button>
+      <button class="check-btn" onclick="toggleDone('card2', this)">✓ 완료</button>
     </div>
-    <div class="easy-box">
-      내가 사는 동네 말고 <strong>다른 지역</strong>에 고향사랑기부 10만 원을 하면, 내년 연말정산 때 <strong>10만 원은 그대로 돌려받고</strong> 특산물(고기·쌀·과일 등)도 받아요.
+
+    <div class="tldr">
+      다른 지역에 <strong>10만 원</strong>을 기부하면,<br>
+      내년 연말정산에서 <strong>10만 원 전액 환급 + 3만 원 특산물</strong>을 받아요!
     </div>
-    <div class="flow-row">
-      <div class="flow-box">
-        <strong>10만 원</strong>
-        <span>다른 지역 기부</span>
+
+    <div class="sub-label">💸 고향사랑기부 10만 원 흐름도</div>
+    <div class="flow-diagram">
+      <div class="f-node">
+        <span class="ico">💳</span>
+        <strong>10만 원 기부</strong>
+        <span>고향사랑e음 · 은행 앱</span>
       </div>
-      <div class="flow-box plus">
-        <strong>+10만 원</strong>
-        <span>세금 전액 환급</span>
+      <div class="flow-sep">➜</div>
+      <div class="f-node win">
+        <span class="ico">💵</span>
+        <strong>+10만 원 환급</strong>
+        <span>내년 세금에서 그대로 빼줌</span>
       </div>
-      <div class="flow-box plus">
+      <div class="flow-sep">+</div>
+      <div class="f-node win">
+        <span class="ico">🥩</span>
         <strong>+최대 3만 원</strong>
-        <span>답례품 공짜</span>
+        <span>고기·쌀·과일 답례품 공짜</span>
       </div>
     </div>
-    <div class="warn-box">
-      <strong>⚠️ 꼭 지켜야 할 2가지 (놓치면 10만 원 손해)</strong>
-      1) <strong>낼 세금이 10만 원 이상 있는 본인 이름</strong>으로 해야 해요. 육아휴직 중이라 낼 세금이 0원인 배우자 이름으로 하면 못 돌려받고, 배우자 쪽으로 합산도 안 됩니다!<br>
-      2) 주민등록상 <strong>내 집 주소지 지자체</strong>에는 기부할 수 없어요. (고향사랑e음 앱/웹 또는 은행 앱 이용)
+
+    <div class="sub-label">⚠️ 실수하면 10만 원 손해! O / X 체크</div>
+    <div class="ox-grid">
+      <div class="ox-box ok">
+        <strong>⭕ 이렇게 해야 환급돼요</strong>
+        1) <strong>낼 세금이 있는 본인 이름</strong>으로 하기<br>
+        2) 주민등록상 <strong>다른 시·군·구</strong>에 기부하기
+      </div>
+      <div class="ox-box no">
+        <strong>❌ 이건 절대 안 돼요</strong>
+        1) 육아휴직 중(세금 0원) 배우자 이름 X<br>
+        <span style="font-size:12px;">(배우자 쪽으로 합산도 불가!)</span><br>
+        2) 내가 사는 동네 지자체 X
+      </div>
     </div>
   </article>
 
-  <article class="step-card" id="card3">
-    <div class="step-head">
+  <!-- STEP 3 -->
+  <article class="card" id="card3">
+    <div class="step-top">
       <div>
-        <span class="step-tag tag-amber">12월 31일(목) 마감</span>
-        <h2>③ 12월 조리원 결제 &amp; 휴직 배우자 합치기</h2>
+        <div class="step-badge-row">
+          <span class="num-badge bg-amber">3</span>
+          <span class="dl-chip chip-amber">12월 31일(목) 마감</span>
+        </div>
+        <h2 class="step-title">12월 조리원 결제 &amp;<br>육아휴직 배우자 합치기</h2>
       </div>
-      <button class="check-pill" onclick="toggleDone('card3', this)">✓ 완료</button>
+      <button class="check-btn" onclick="toggleDone('card3', this)">✓ 완료</button>
     </div>
-    <ul class="bullet-list">
-      <li><strong>12월 출산 집이라면:</strong> 조리원비는 <strong>12월 31일 안에 결제한 금액</strong>만 이번 연말정산에 들어가요! (해 넘기면 내년 정산으로 넘어감)</li>
-      <li><strong>조리원비 공제 조건:</strong> 연봉 제한은 없어졌고 200만 원 한도·15%(최대 30만 원) 환급돼요. 단, <strong>다른 병원비랑 합쳐서 연봉의 3%를 넘긴 금액</strong>만 돌려받습니다.</li>
-      <li><strong>영수증 직접 챙기기:</strong> 간소화 서비스에 안 뜨는 조리원이 많으니 미리 받아두세요. (마사지·에스테틱, 첫만남이용권·국민행복카드 바우처, 부모님 카드 결제분은 제외)</li>
-      <li><strong>배우자가 육아휴직 중이라면:</strong> 나라에서 주는 육아휴직 급여는 소득으로 안 쳐요! 올해 휴직 전에 <strong>회사에서 받은 월급·보너스·수당 합계가 500만 원 이하</strong>(주식 등 다른 소득 100만 원 이하)면, 일하는 배우자가 배우자 공제와 배우자 카드값까지 다 합쳐서 받을 수 있어요.</li>
-    </ul>
-    <div class="warn-box">
-      <strong>⚠️ 헷갈리기 쉬운 점</strong>
-      휴직한 배우자의 카드값과 일반/종교 기부금은 일하는 쪽으로 합칠 수 있지만, ②번 <strong>고향사랑기부금</strong>만큼은 각자 본인 것만 공제됩니다!
+
+    <div class="sub-label">🗓️ 12월 출산 집: 조리원비 결제 타이밍</div>
+    <div class="date-split">
+      <div class="ds-box this-yr">
+        <strong>12월 31일 전 결제</strong>
+        <span>이번 연말정산에 포함!</span>
+      </div>
+      <div class="ds-box next-yr">
+        <strong>1월 1일 이후 결제</strong>
+        <span>내년 정산으로 넘어감</span>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-main">조리원비(200만 한도) + 병원비 &gt; 연봉의 3%</div>
+      <div class="formula-sub">연봉 제한 폐지 · 넘긴 금액의 15%(최대 30만 원) 환급</div>
+    </div>
+
+    <div class="ox-grid">
+      <div class="ox-box ok">
+        <strong>⭕ 챙겨야 할 것</strong>
+        간소화에 안 뜨는 곳이 많아<br>
+        <strong>조리원 영수증 직접 발급</strong> 필수!
+      </div>
+      <div class="ox-box no">
+        <strong>❌ 공제 안 되는 것</strong>
+        마사지·에스테틱 비용<br>
+        첫만남이용권·바우처 · 부모님 카드
+      </div>
+    </div>
+
+    <div class="sub-label">👨‍👩‍👦 배우자가 올해 육아휴직 중이라면?</div>
+    <div class="leave-card">
+      <div class="leave-row">
+        <div class="leave-ico">🍼</div>
+        <div class="leave-txt">
+          나라에서 주는 <strong>육아휴직 급여</strong>는 소득으로 안 쳐요!
+        </div>
+      </div>
+      <div class="leave-row">
+        <div class="leave-ico">💰</div>
+        <div class="leave-txt">
+          휴직 전에 회사에서 받은 급여·상여 합계가 <strong>500만 원 이하</strong>라면?<br>
+          <span style="color:var(--muted); font-size:12.5px;">(이자·주식 등 다른 소득 100만 원 이하 기준)</span>
+        </div>
+      </div>
+      <div class="leave-row">
+        <div class="leave-ico">🤝</div>
+        <div class="leave-txt">
+          일하는 배우자 쪽으로 <strong>배우자 공제 + 배우자 카드값</strong>까지 다 합칠 수 있어요!<br>
+          <span style="color:var(--red); font-size:12.5px; font-weight:700;">※ 단, ②번 고향사랑기부는 각자 본인 것만 가능</span>
+        </div>
+      </div>
     </div>
   </article>
 
   <footer class="footer">
     2026년 귀속 연말정산 기준 정리 · @j.woo.0416<br>
-    실제 환급액은 개인별 낼 세금(결정세액)에 따라 달라질 수 있어요.
+    실제 환급액은 개인별 결정세액에 따라 달라질 수 있어요.
   </footer>
+
 </div>
 
 <script>
@@ -524,10 +835,10 @@
 
     if (num <= 7000) {
       document.getElementById('cardLimit').textContent = '350만 / 400만';
-      document.getElementById('cardLimitDesc').textContent = '연봉 7천 이하: 1명 350만 · 2명 400만';
+      document.getElementById('cardLimitDesc').textContent = '연봉 7천 이하: 1명 350 · 2명 400';
     } else {
       document.getElementById('cardLimit').textContent = '275만 / 300만';
-      document.getElementById('cardLimitDesc').textContent = '연봉 7천 초과: 1명 275만 · 2명 300만';
+      document.getElementById('cardLimitDesc').textContent = '연봉 7천 초과: 1명 275 · 2명 300';
     }
   }
 
