@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 아기집 연말정산 TOP3</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --ink: #1C2434;
+    --muted: #5A6475;
+    --line: #E8E1D5;
+    --accent: #E05A47;
+    --accent-soft: #FDF0ED;
+    --teal: #1E7A6D;
+    --teal-soft: #E9F5F2;
+    --amber: #B96C11;
+    --amber-soft: #FEF5E6;
+    --navy: #1E3356;
+    --shadow: 0 6px 20px rgba(28, 36, 52, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131720;
+      --card: #1C2230;
+      --ink: #F2F4F8;
+      --muted: #A3AEC2;
+      --line: #2C3446;
+      --accent: #FF7A66;
+      --accent-soft: rgba(255, 122, 102, 0.14);
+      --teal: #49C5B3;
+      --teal-soft: rgba(73, 197, 179, 0.14);
+      --amber: #F5B04C;
+      --amber-soft: rgba(245, 176, 76, 0.14);
+      --navy: #D5E2FA;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: linear-gradient(135deg, #1E3356 0%, #2C4A7A 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFE4B5;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+  .hero h1 {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .deadline-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .dl-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .dl-box strong {
+    display: block;
+    font-size: 15px;
+    color: #FFD37D;
+  }
+  .dl-box span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .calc-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .calc-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .calc-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .preset-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .preset-btn.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+  .salary-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .salary-input-row label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .salary-input-row input {
+    width: 110px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+    text-align: right;
+  }
+  .salary-input-row span {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .calc-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .calc-results { grid-template-columns: 1fr; }
+  }
+  .res-box {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid var(--line);
+  }
+  .res-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .res-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+  .res-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .step-card.done {
+    opacity: 0.72;
+  }
+  .step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .step-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .tag-red { background: var(--accent-soft); color: var(--accent); }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+
+  .step-head h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    line-height: 1.35;
+  }
+  .check-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .check-pill.checked {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+  }
+
+  .easy-box {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+    font-size: 14.5px;
+  }
+  .easy-box strong { color: var(--navy); }
+
+  .compare-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .bar-item {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+  }
+  .bar-item.win {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .bar-item .rate {
+    font-size: 20px;
+    font-weight: 800;
+    display: block;
+  }
+  .bar-item.win .rate { color: var(--teal); }
+  .bar-item span { font-size: 12.5px; color: var(--muted); }
+
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+    text-align: center;
+  }
+  .flow-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 8px;
+  }
+  .flow-box.plus {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+  .flow-box strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .flow-box span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .warn-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .warn-box strong {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .path-box {
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-top: 10px;
+  }
+
+  .bullet-list {
+    list-style: none;
+    margin-top: 8px;
+  }
+  .bullet-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .bullet-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 22px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="hero-badge">2026년 귀속 · 아기 키우는 집 전용</span>
+    <h1>연말정산은 1월인데,<br>준비는 12월 31일까지!</h1>
+    <p>어려운 세금 용어는 다 뺐어요. 해 넘어가기 전에 딱 3가지만 체크하세요.</p>
+    <div class="deadline-strip">
+      <div class="dl-box">
+        <strong>12월 18일(금) 마감</strong>
+        <span>홈택스 미리보기 & 카드 점검</span>
+      </div>
+      <div class="dl-box">
+        <strong>12월 31일(목) 마감</strong>
+        <span>고향사랑기부 & 올해분 결제</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-card">
+    <div class="calc-title">🧮 우리 집 기준 1초 계산기</div>
+    <div class="calc-sub">내 연봉(세전)을 누르면 내가 넘겨야 할 기준 금액이 바로 나와요.</div>
+    <div class="preset-row" id="presetRow">
+      <button class="preset-btn" data-val="3000">3,000만</button>
+      <button class="preset-btn active" data-val="4000">4,000만</button>
+      <button class="preset-btn" data-val="5000">5,000만</button>
+      <button class="preset-btn" data-val="6000">6,000만</button>
+      <button class="preset-btn" data-val="7000">7,000만</button>
+      <button class="preset-btn" data-val="8500">8,500만</button>
+    </div>
+    <div class="salary-input-row">
+      <label for="salaryInput">직접 입력</label>
+      <input id="salaryInput" type="number" value="4000" min="1000" max="30000" step="100">
+      <span>만 원</span>
+    </div>
+    <div class="calc-results">
+      <div class="res-box">
+        <div class="res-label">카드·현금 25% 기준</div>
+        <div class="res-val" id="cardThreshold">1,000만 원</div>
+        <div class="res-desc">이 금액 넘겼으면 체크카드 쓰기</div>
+      </div>
+      <div class="res-box">
+        <div class="res-label">아기 수 카드 공제 한도</div>
+        <div class="res-val" id="cardLimit">350만 / 400만</div>
+        <div class="res-desc" id="cardLimitDesc">자녀 1명 350만 · 2명 400만</div>
+      </div>
+      <div class="res-box">
+        <div class="res-label">조리원·병원비 3% 기준</div>
+        <div class="res-val" id="medThreshold">120만 원</div>
+        <div class="res-desc">이 금액 넘긴 돈부터 15% 환급</div>
+      </div>
+    </div>
+  </section>
+
+  <article class="step-card" id="card1">
+    <div class="step-head">
+      <div>
+        <span class="step-tag tag-red">12월 18일(금) 마감</span>
+        <h2>① 홈택스 열어보고 체크카드로 갈아타기</h2>
+      </div>
+      <button class="check-pill" onclick="toggleDone('card1', this)">✓ 완료</button>
+    </div>
+    <div class="easy-box">
+      1년 동안 쓴 카드·현금영수증 합계가 <strong>내 연봉의 25%</strong>를 이미 넘겼다면, 남은 12월은 신용카드 대신 <strong>체크카드나 현금영수증</strong>을 쓰는 게 돌려받는 비율이 2배예요!
+    </div>
+    <div class="compare-bars">
+      <div class="bar-item">
+        <span class="rate">15%</span>
+        <strong>신용카드</strong><br>
+        <span>25% 넘기기 전엔 상관없음</span>
+      </div>
+      <div class="bar-item win">
+        <span class="rate">30%</span>
+        <strong>체크카드 · 현금영수증</strong><br>
+        <span>25% 넘겼다면 남은 12월 추천!</span>
+      </div>
+    </div>
+    <div class="path-box">
+      📱 <strong>확인 경로</strong>: 홈택스 앱/웹 → 장려금·연말정산·기부금 → 편리한 연말정산 → <strong>연말정산 미리보기</strong>
+    </div>
+    <div class="warn-box">
+      <strong>⚠️ 이럴 땐 안 바꿔도 돼요</strong>
+      미리보기에서 올해 공제 한도(연봉 7천 이하 자녀 1명 350만 / 2명 400만, 초과 시 275만 / 300만)를 이미 꽉 채웠거나, 아직 25% 기준을 못 넘겼다면 체크카드로 바꿔도 추가 공제가 없습니다.
+    </div>
+  </article>
+
+  <article class="step-card" id="card2">
+    <div class="step-head">
+      <div>
+        <span class="step-tag tag-teal">12월 31일(목) 마감</span>
+        <h2>② 돈 버는 사람 이름으로 10만 원 기부하기</h2>
+      </div>
+      <button class="check-pill" onclick="toggleDone('card2', this)">✓ 완료</button>
+    </div>
+    <div class="easy-box">
+      내가 사는 동네 말고 <strong>다른 지역</strong>에 고향사랑기부 10만 원을 하면, 내년 연말정산 때 <strong>10만 원은 그대로 돌려받고</strong> 특산물(고기·쌀·과일 등)도 받아요.
+    </div>
+    <div class="flow-row">
+      <div class="flow-box">
+        <strong>10만 원</strong>
+        <span>다른 지역 기부</span>
+      </div>
+      <div class="flow-box plus">
+        <strong>+10만 원</strong>
+        <span>세금 전액 환급</span>
+      </div>
+      <div class="flow-box plus">
+        <strong>+최대 3만 원</strong>
+        <span>답례품 공짜</span>
+      </div>
+    </div>
+    <div class="warn-box">
+      <strong>⚠️ 꼭 지켜야 할 2가지 (놓치면 10만 원 손해)</strong>
+      1) <strong>낼 세금이 10만 원 이상 있는 본인 이름</strong>으로 해야 해요. 육아휴직 중이라 낼 세금이 0원인 배우자 이름으로 하면 못 돌려받고, 배우자 쪽으로 합산도 안 됩니다!<br>
+      2) 주민등록상 <strong>내 집 주소지 지자체</strong>에는 기부할 수 없어요. (고향사랑e음 앱/웹 또는 은행 앱 이용)
+    </div>
+  </article>
+
+  <article class="step-card" id="card3">
+    <div class="step-head">
+      <div>
+        <span class="step-tag tag-amber">12월 31일(목) 마감</span>
+        <h2>③ 12월 조리원 결제 &amp; 휴직 배우자 합치기</h2>
+      </div>
+      <button class="check-pill" onclick="toggleDone('card3', this)">✓ 완료</button>
+    </div>
+    <ul class="bullet-list">
+      <li><strong>12월 출산 집이라면:</strong> 조리원비는 <strong>12월 31일 안에 결제한 금액</strong>만 이번 연말정산에 들어가요! (해 넘기면 내년 정산으로 넘어감)</li>
+      <li><strong>조리원비 공제 조건:</strong> 연봉 제한은 없어졌고 200만 원 한도·15%(최대 30만 원) 환급돼요. 단, <strong>다른 병원비랑 합쳐서 연봉의 3%를 넘긴 금액</strong>만 돌려받습니다.</li>
+      <li><strong>영수증 직접 챙기기:</strong> 간소화 서비스에 안 뜨는 조리원이 많으니 미리 받아두세요. (마사지·에스테틱, 첫만남이용권·국민행복카드 바우처, 부모님 카드 결제분은 제외)</li>
+      <li><strong>배우자가 육아휴직 중이라면:</strong> 나라에서 주는 육아휴직 급여는 소득으로 안 쳐요! 올해 휴직 전에 <strong>회사에서 받은 월급·보너스·수당 합계가 500만 원 이하</strong>(주식 등 다른 소득 100만 원 이하)면, 일하는 배우자가 배우자 공제와 배우자 카드값까지 다 합쳐서 받을 수 있어요.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>⚠️ 헷갈리기 쉬운 점</strong>
+      휴직한 배우자의 카드값과 일반/종교 기부금은 일하는 쪽으로 합칠 수 있지만, ②번 <strong>고향사랑기부금</strong>만큼은 각자 본인 것만 공제됩니다!
+    </div>
+  </article>
+
+  <footer class="footer">
+    2026년 귀속 연말정산 기준 정리 · @j.woo.0416<br>
+    실제 환급액은 개인별 낼 세금(결정세액)에 따라 달라질 수 있어요.
+  </footer>
+</div>
+
+<script>
+  function updateCalc(val) {
+    const num = Math.max(0, Number(val) || 0);
+    const card25 = Math.round(num * 0.25);
+    const med3 = Math.round(num * 0.03);
+    document.getElementById('cardThreshold').textContent = card25.toLocaleString() + '만 원';
+    document.getElementById('medThreshold').textContent = med3.toLocaleString() + '만 원';
+
+    if (num <= 7000) {
+      document.getElementById('cardLimit').textContent = '350만 / 400만';
+      document.getElementById('cardLimitDesc').textContent = '연봉 7천 이하: 1명 350만 · 2명 400만';
+    } else {
+      document.getElementById('cardLimit').textContent = '275만 / 300만';
+      document.getElementById('cardLimitDesc').textContent = '연봉 7천 초과: 1명 275만 · 2명 300만';
+    }
+  }
+
+  document.getElementById('presetRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.val;
+    document.getElementById('salaryInput').value = v;
+    updateCalc(v);
+  });
+
+  document.getElementById('salaryInput').addEventListener('input', (e) => {
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.val === e.target.value);
+    });
+    updateCalc(e.target.value);
+  });
+
+  function toggleDone(id, btn) {
+    const card = document.getElementById(id);
+    const isDone = card.classList.toggle('done');
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 확인됨' : '✓ 완료';
+  }
+</script>
+</body>
+</html>
