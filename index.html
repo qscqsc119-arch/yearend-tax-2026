@@ -475,7 +475,7 @@
     background: var(--red-soft);
     border: 1px solid rgba(224, 79, 62, 0.25);
   }
-  .ox-box strong {
+  .ox-box > strong:first-child {
     display: block;
     font-size: 13.5px;
     margin-bottom: 6px;
@@ -562,6 +562,8 @@
   }
   .warn strong {
     color: var(--red);
+  }
+  .warn > strong:first-child {
     display: block;
     margin-bottom: 3px;
   }
