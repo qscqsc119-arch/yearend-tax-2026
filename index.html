@@ -349,6 +349,15 @@
     flex: 0 0 auto;
     padding: 0 1px;
   }
+  .eq-down {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--muted);
+    line-height: 1;
+    margin: -1px 0;
+  }
 
   /* ---------- FLOW: MERGE INTO HUSBAND ---------- */
   .merge {
@@ -844,7 +853,7 @@
         <span class="eq-k">육아휴직급여</span>
         <span class="eq-v">1,200만 원<span>→ 0원 취급</span></span>
       </div>
-      <span class="eq-op">=</span>
+      <div class="eq-down" aria-hidden="true">=</div>
       <div class="eq-box result">
         <span class="eq-k">세금 계산에 넣는 아내 소득</span>
         <span class="eq-v">400만 원 ≤ 500만 원 ✓ 통과</span>
