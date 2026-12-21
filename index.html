@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>2026 아기집 연말정산 TOP3</title>
+<title>2026 아기집 연말정산 체크리스트</title>
 <style>
   :root {
     color-scheme: light;
@@ -16,6 +16,7 @@
     --hairline: rgba(0, 0, 0, 0.08);
     --hairline-strong: #D2D2D7;
     --accent: #0071E3;
+    --accent-deep: #005FC7;
     --accent-soft: rgba(0, 113, 227, 0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -72,60 +73,6 @@
   }
   .hero-note strong { font-weight: 600; color: var(--ink); }
 
-  /* ---------- QUICK NAV ---------- */
-  .quick {
-    margin-top: 34px;
-    background: var(--surface);
-    border-radius: 18px;
-    padding: 6px 20px;
-  }
-  .quick-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    padding: 14px 0 2px;
-  }
-  .quick-row {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding: 15px 0;
-    border-top: 1px solid var(--hairline);
-    text-decoration: none;
-    color: inherit;
-  }
-  .quick-row:first-of-type { border-top: none; }
-  .quick-num {
-    flex: 0 0 auto;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-    width: 22px;
-  }
-  .quick-txt {
-    flex: 1;
-    min-width: 0;
-    font-size: 15.5px;
-    font-weight: 500;
-    line-height: 1.45;
-    color: var(--ink);
-  }
-  .quick-txt small {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 400;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .quick-arrow {
-    flex: 0 0 auto;
-    color: var(--hairline-strong);
-    font-size: 17px;
-    line-height: 1;
-  }
-
   /* ---------- SECTIONS ---------- */
   .section {
     margin-top: 46px;
@@ -133,6 +80,7 @@
     border-top: 1px solid var(--hairline);
     scroll-margin-top: 16px;
   }
+  #checklist.section { margin-top: 38px; padding-top: 34px; }
   .section-head {
     display: flex;
     justify-content: space-between;
@@ -153,26 +101,49 @@
     line-height: 1.32;
     letter-spacing: -0.025em;
   }
+  .tip-title {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+  }
   .check-btn {
     flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px 0 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .check-btn::before {
+    content: "✓";
     width: 30px;
     height: 30px;
-    margin-top: 4px;
     border-radius: 50%;
     border: 1px solid var(--hairline-strong);
     background: transparent;
     color: transparent;
     font-size: 14px;
     line-height: 1;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   }
-  .check-btn.checked {
+  .check-btn:active::before { transform: scale(0.9); }
+  .check-btn.checked::before {
     background: var(--accent);
     border-color: var(--accent);
     color: #FFFFFF;
   }
-  .section.is-done h2 { color: var(--muted); }
+  .section.is-done h2,
+  .section.is-done .tip-title { color: var(--muted); }
 
   .prose {
     margin-top: 16px;
@@ -181,6 +152,197 @@
     color: var(--body);
   }
   .prose strong { color: var(--ink); }
+
+  /* ---------- CHECKLIST (7 items) ---------- */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .progress-track {
+    flex: 1;
+    min-width: 0;
+    height: 6px;
+    border-radius: 999px;
+    background: #E5E5EA;
+    overflow: hidden;
+  }
+  .progress-fill {
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    flex: 0 0 auto;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .progress-text strong { font-weight: 600; color: var(--ink); }
+
+  .todo-list {
+    list-style: none;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .todo {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 20px 18px 20px 20px;
+    transition: opacity 0.2s ease;
+  }
+  .todo-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .todo-main { flex: 1; min-width: 0; }
+  .todo-num {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-deep);
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .todo-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .todo-check {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin: -9px -9px 0 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .todo-check .box {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--hairline-strong);
+    background: #FFFFFF;
+    color: transparent;
+    font-size: 13px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .todo-check:active .box { transform: scale(0.9); }
+  .todo-check[aria-pressed="true"] .box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .todo.is-done { opacity: 0.68; }
+  .todo.is-done .todo-title {
+    text-decoration: line-through;
+    text-decoration-color: var(--hairline-strong);
+  }
+  .todo-fig {
+    margin-top: 12px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--accent-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .todo-fig .arrow { color: var(--muted); font-weight: 400; margin: 0 2px; }
+  .todo-fig small {
+    display: block;
+    margin-top: 3px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+  }
+  .todo-txt {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.66;
+    color: var(--body);
+  }
+  .todo-txt + .todo-txt { margin-top: 8px; }
+  .todo-txt strong { color: var(--ink); }
+  .mini-rows { margin-top: 12px; }
+  .mini-row {
+    display: block;
+    padding: 10px 0;
+    border-top: 1px solid var(--hairline);
+    line-height: 1.5;
+  }
+  .mini-row:first-child { border-top: none; padding-top: 2px; }
+  .mini-row .k { display: block; font-size: 13px; color: var(--muted); }
+  .mini-row .v {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .chip {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 5px 11px;
+    line-height: 1.4;
+  }
+  .chip b { font-weight: 600; color: var(--accent-deep); }
+  .todo-note {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.62;
+  }
+  .todo-note strong { color: var(--ink); }
+  .todo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .todo-link:active { opacity: 0.8; }
 
   /* ---------- SURFACE PANELS ---------- */
   .panel {
@@ -329,6 +491,7 @@
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 400;
+    min-height: 44px;
     padding: 8px 2px;
     border-radius: 8px;
     cursor: pointer;
@@ -439,6 +602,47 @@
     margin-top: 16px;
   }
 
+  /* official links */
+  .link-panel {
+    margin-top: 20px;
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 4px 20px;
+  }
+  .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 64px;
+    padding: 14px 0;
+    border-top: 1px solid var(--hairline);
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .link-row:first-child { border-top: none; }
+  .link-row:active { opacity: 0.7; }
+  .link-main {
+    min-width: 0;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .link-main small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .link-go {
+    flex: 0 0 auto;
+    font-size: 17px;
+    color: var(--accent);
+  }
+
   .footer {
     margin-top: 56px;
     padding-top: 24px;
@@ -452,12 +656,16 @@
     .wrap { padding-left: 28px; padding-right: 28px; }
     h1 { font-size: 36px; }
     h2 { font-size: 28px; }
+    .tip-title { font-size: 26px; }
     .panel { padding: 24px 26px; }
   }
   @media (max-width: 400px) {
     h1 { font-size: 29px; }
     h2 { font-size: 23px; }
+    .tip-title { font-size: 21px; }
     .benefit-amount { font-size: 24px; }
+    .todo-fig { font-size: 23px; }
+    .todo-title { font-size: 17px; }
   }
 </style>
 </head>
@@ -466,40 +674,158 @@
 
   <!-- HEADER -->
   <header>
-    <p class="eyebrow">2026년 귀속 연말정산 · 아기 낳은 집</p>
-    <h1>아기 낳은 해,<br>챙길 건 딱 세 가지</h1>
-    <p class="lede">어려운 세금 용어는 뺐어요.<br>읽자마자 이해되는 숫자로만 정리했어요.</p>
+    <p class="eyebrow">2026년 귀속 연말정산 · 아기 키우는 집</p>
+    <h1>12월 31일 지나면<br>놓치는 7가지</h1>
+    <p class="lede">올해 안에 꼭 챙길 돈만 모았어요.<br>하나씩 확인하고 체크해 두세요.</p>
     <p class="hero-note">처음엔 조금 낯설 수 있어도 천천히 끝까지 읽어보시면 금방 이해되실 거예요. 꼭 정독하셔서 올해 챙길 수 있는 <strong>혜택 하나도 놓치지 마세요.</strong></p>
   </header>
 
-  <!-- QUICK NAV -->
-  <nav class="quick" aria-label="한눈에 보기">
-    <p class="quick-label">한눈에 보기</p>
-    <a class="quick-row" href="#step1">
-      <span class="quick-num">01</span>
-      <span class="quick-txt">육아휴직 중인 배우자, 남편 쪽에 합치기<small>아내 카드값까지 남편 연말정산에 합산</small></span>
-      <span class="quick-arrow">›</span>
-    </a>
-    <a class="quick-row" href="#step2">
-      <span class="quick-num">02</span>
-      <span class="quick-txt">홈택스에 아기 등록해 두기<small>안 하면 아기 병원비가 0원으로 떠요</small></span>
-      <span class="quick-arrow">›</span>
-    </a>
-    <a class="quick-row" href="#step3">
-      <span class="quick-num">03</span>
-      <span class="quick-txt">아기 이름 올리기<small>첫째 출산 세액공제 30만 + 기본 소득공제 150만</small></span>
-      <span class="quick-arrow">›</span>
-    </a>
-  </nav>
-
-  <!-- ================= 01 ================= -->
-  <section class="section" id="step1">
+  <!-- ================= CHECKLIST ================= -->
+  <section class="section" id="checklist">
     <div class="section-head">
       <div>
-        <p class="step-label">01 <span>· 육아휴직 배우자</span></p>
-        <h2>아내가 육아휴직 중이면,<br>남편 연말정산에 합치세요</h2>
+        <p class="step-label">12월 31일 마감</p>
+        <h2>7가지 체크리스트</h2>
       </div>
-      <button class="check-btn" data-card="step1" aria-label="1번 항목 확인 완료 표시" aria-pressed="false">✓</button>
+    </div>
+    <p class="prose">확인한 항목은 오른쪽 동그라미를 눌러 체크해 두세요. 다 챙기면 아래 실전 팁으로 넘어가면 돼요.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></div>
+      <p class="progress-text" aria-live="polite"><strong id="progressCount">0</strong> / 7 확인</p>
+    </div>
+
+    <ol class="todo-list">
+
+      <!-- 01 -->
+      <li class="todo" id="check1">
+        <div class="todo-head">
+          <div class="todo-main">
+            <p class="todo-num">01 · 카드 소득공제</p>
+            <h3 class="todo-title">아기 있으면 카드공제 한도가 올라가요</h3>
+          </div>
+          <button type="button" class="todo-check" data-item="check1" aria-label="1번 카드공제 한도 확인 표시" aria-pressed="false"><span class="box">✓</span></button>
+        </div>
+        <p class="todo-fig">350만 원<small>총급여 7천만 원 이하 · 자녀 1명 기준</small></p>
+        <p class="todo-txt">올해부터 총급여 7천만 원 이하면 자녀 1명은 <strong>350만 원</strong>, 2명 이상은 <strong>400만 원</strong>까지 카드 사용액을 소득공제 받아요. 7천만 원이 넘으면 1명 275만 원, 2명 이상 300만 원이에요.</p>
+        <div class="mini-rows">
+          <div class="mini-row">
+            <span class="k">총급여 7천만 원 이하</span>
+            <span class="v">1명 350만 · 2명 이상 400만 원</span>
+          </div>
+          <div class="mini-row">
+            <span class="k">총급여 7천만 원 초과</span>
+            <span class="v">1명 275만 · 2명 이상 300만 원</span>
+          </div>
+        </div>
+        <p class="todo-txt">올해 카드·현금영수증 사용액이 총급여의 25%를 넘겼다면, 남은 12월은 공제율이 30%인 <strong>체크카드·현금영수증</strong>으로 결제하세요.</p>
+      </li>
+
+      <!-- 02 -->
+      <li class="todo" id="check2">
+        <div class="todo-head">
+          <div class="todo-main">
+            <p class="todo-num">02 · 의료비 세액공제</p>
+            <h3 class="todo-title">6세 이하 아기 병원비는 한도 없이 공제</h3>
+          </div>
+          <button type="button" class="todo-check" data-item="check2" aria-label="2번 6세 이하 아기 병원비 확인 표시" aria-pressed="false"><span class="box">✓</span></button>
+        </div>
+        <p class="todo-fig">15%<small>6세 이하 아기 의료비 · 공제 한도 없음</small></p>
+        <div class="chips">
+          <span class="chip">미숙아·선천성이상아 <b>20%</b></span>
+          <span class="chip">난임시술비 <b>30%</b></span>
+        </div>
+        <p class="todo-txt">6세 이하 아기 병원비는 한도 없이 <strong>15%</strong>를 세금에서 깎아줘요. 미숙아·선천성이상아는 20%, 난임시술비는 30%예요. <strong>12월 31일 결제분까지</strong> 올해 공제 대상이에요.</p>
+        <p class="todo-note">단, 가족 전체 의료비가 총급여의 3%를 넘어야 공제가 시작돼요.</p>
+      </li>
+
+      <!-- 03 -->
+      <li class="todo" id="check3">
+        <div class="todo-head">
+          <div class="todo-main">
+            <p class="todo-num">03 · 산후조리원비</p>
+            <h3 class="todo-title">산후조리원비, 200만 원까지 공제</h3>
+          </div>
+          <button type="button" class="todo-check" data-item="check3" aria-label="3번 산후조리원비 확인 표시" aria-pressed="false"><span class="box">✓</span></button>
+        </div>
+        <p class="todo-fig">200만 원<small>출산 1회당 · 15% 세액공제 (최대 30만 원)</small></p>
+        <p class="todo-txt">산후조리원비는 출산 1회당 <strong>200만 원</strong>까지 15% 세액공제를 받아요. 소득 제한은 없어요. 총 의료비가 총급여의 3%를 넘으면 최대 30만 원까지 깎아줘요.</p>
+        <p class="todo-note">홈택스 간소화 자료에 안 잡혔다면, <strong>2027년 1월 15~17일</strong>에 국세청 ‘조회되지 않는 의료비 신고센터’에 신고하세요.</p>
+      </li>
+
+      <!-- 04 -->
+      <li class="todo" id="check4">
+        <div class="todo-head">
+          <div class="todo-main">
+            <p class="todo-num">04 · 출산 세액공제</p>
+            <h3 class="todo-title">출산공제 첫째 30만 원, 올린 부모만</h3>
+          </div>
+          <button type="button" class="todo-check" data-item="check4" aria-label="4번 출산공제 확인 표시" aria-pressed="false"><span class="box">✓</span></button>
+        </div>
+        <p class="todo-fig">30만 원<small>첫째 기준 · 둘째 50만 · 셋째 이상 70만 원</small></p>
+        <p class="todo-txt">아기를 <strong>기본공제(연 150만 원)</strong>로 올린 부모만 받을 수 있어요. 애 낳은 해에 딱 한 번 주는 세액공제예요. 맞벌이라면 두 사람 다 받을 수 없으니 <strong>연봉이 높은 쪽</strong>에 아기를 몰아주세요.</p>
+      </li>
+
+      <!-- 05 -->
+      <li class="todo" id="check5">
+        <div class="todo-head">
+          <div class="todo-main">
+            <p class="todo-num">05 · 회사 보육수당</p>
+            <h3 class="todo-title">회사 보육수당,<br>아이 1명당 월 20만 원</h3>
+          </div>
+          <button type="button" class="todo-check" data-item="check5" aria-label="5번 회사 보육수당 확인 표시" aria-pressed="false"><span class="box">✓</span></button>
+        </div>
+        <p class="todo-fig">월 20만 원<small>6세 이하 자녀 1명당 · 비과세</small></p>
+        <p class="todo-txt">회사에서 받는 보육수당이 <strong>6세 이하 자녀 1명당 월 20만 원</strong>까지 비과세로 바뀌었어요. 전에는 근로자 1인당 월 20만 원이었어요. 회사가 보육수당을 지급한다면 <strong>회사에 반영 여부</strong>를 꼭 확인하세요.</p>
+      </li>
+
+      <!-- 06 -->
+      <li class="todo" id="check6">
+        <div class="todo-head">
+          <div class="todo-main">
+            <p class="todo-num">06 · 고향사랑기부제</p>
+            <h3 class="todo-title">고향사랑기부,<br>20만 원 내면 20.4만 원</h3>
+          </div>
+          <button type="button" class="todo-check" data-item="check6" aria-label="6번 고향사랑기부 확인 표시" aria-pressed="false"><span class="box">✓</span></button>
+        </div>
+        <p class="todo-fig">20만 원 <span class="arrow">→</span> 20.4만 원<small>세액공제 14.4만 원 + 답례품 6만 원</small></p>
+        <p class="todo-txt">10만 원까지는 <strong>전액</strong> 세액공제를 받아요. 10만 원 초과~20만 원 구간은 올해부터 공제율이 올라 <strong>44%</strong>(지방세 포함)를 공제받아요. 20만 원을 기부하면 세액공제 14.4만 원에 답례품 6만 원까지, 총 20.4만 원을 챙겨요.</p>
+        <p class="todo-note">본인 명의로, 주민등록상 주소지가 아닌 다른 지자체에, <strong>12월 31일 자정까지</strong> 기부하세요.</p>
+        <a class="todo-link" href="https://ilovegohyang.go.kr" target="_blank" rel="noopener">고향사랑e음에서 기부하기 ↗</a>
+      </li>
+
+      <!-- 07 -->
+      <li class="todo" id="check7">
+        <div class="todo-head">
+          <div class="todo-main">
+            <p class="todo-num">07 · 주택청약 소득공제</p>
+            <h3 class="todo-title">청약통장 300만 원 채우면<br>최대 120만 원</h3>
+          </div>
+          <button type="button" class="todo-check" data-item="check7" aria-label="7번 주택청약 소득공제 확인 표시" aria-pressed="false"><span class="box">✓</span></button>
+        </div>
+        <p class="todo-fig">최대 120만 원<small>연 300만 원 납입의 40% · 총급여 7천만 원 이하</small></p>
+        <p class="todo-txt"><strong>무주택 세대주와 배우자</strong>가 대상이에요. 총급여 7천만 원 이하면 연 300만 원 납입액의 40%, 최대 120만 원까지 소득공제를 받아요.</p>
+        <p class="todo-note">처음 공제받는 해에는 <strong>다음 해 2월 말까지</strong> 은행에 무주택확인서를 내야 해요.</p>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- ================= TIPS PART HEADER ================= -->
+  <section class="section" id="tips">
+    <p class="step-label">실전 팁 TOP3</p>
+    <h2>놓치기 쉬운<br>아기집 연말정산 실전 팁</h2>
+    <p class="prose">7가지 중에서도 헷갈리기 쉬운 세 가지만 더 자세히 풀었어요. 순서대로 확인하고 체크해 두세요.</p>
+  </section>
+
+  <!-- ================= TIP 1 ================= -->
+  <section class="section tip" id="step1">
+    <div class="section-head">
+      <div>
+        <p class="step-label">팁 1 <span>· 육아휴직 배우자</span></p>
+        <h3 class="tip-title">아내가 육아휴직 중이면,<br>남편 연말정산에 합치세요</h3>
+      </div>
+      <button type="button" class="check-btn" data-card="step1" aria-label="팁 1 확인 완료 표시" aria-pressed="false"></button>
     </div>
 
     <p class="prose">
@@ -560,17 +886,17 @@
       <p class="panel-foot"><strong>→ 전부 남편 연말정산에 합산</strong></p>
     </div>
 
-    <p class="note">아내가 일하는 쪽이면 반대로 남편을 합칠 수 있어요. 남편이 회사에 내는 연말정산 서류에 아내 이름을 올리면 됩니다. 아내 카드·병원비가 남편 쪽으로 넘어오려면, 아내도 홈택스에서 ‘자료제공동의’를 해줘야 해요.</p>
+    <p class="note">아내가 일하는 쪽이면 반대로 남편을 합칠 수 있어요. 남편이 회사에 내는 연말정산 서류에 아내 이름을 올리면 돼요. 아내 카드·병원비가 남편 쪽으로 넘어오려면, 아내도 홈택스에서 ‘자료제공동의’를 해줘야 해요. 고향사랑기부는 본인 명의만 공제돼서 합칠 수는 없어요.</p>
   </section>
 
-  <!-- ================= 02 ================= -->
-  <section class="section" id="step2">
+  <!-- ================= TIP 2 ================= -->
+  <section class="section tip" id="step2">
     <div class="section-head">
       <div>
-        <p class="step-label">02 <span>· 홈택스 미성년자녀</span></p>
-        <h2>홈택스에 ‘우리 아기’<br>등록해 두기</h2>
+        <p class="step-label">팁 2 <span>· 홈택스 미성년자녀</span></p>
+        <h3 class="tip-title">홈택스에 ‘우리 아기’<br>등록해 두기</h3>
       </div>
-      <button class="check-btn" data-card="step2" aria-label="2번 항목 확인 완료 표시" aria-pressed="false">✓</button>
+      <button type="button" class="check-btn" data-card="step2" aria-label="팁 2 확인 완료 표시" aria-pressed="false"></button>
     </div>
 
     <p class="prose">
@@ -597,11 +923,11 @@
     <div class="panel">
       <p class="panel-title">병원비를 전액 돌려받는 건 아니에요</p>
       <div class="formula">
-        <div class="line">산후조리원비 <strong>최대 200만</strong> <span class="op">+</span> 아기·산모 병원비</div>
+        <div class="line">1년 병원비 합계</div>
         <div class="line muted"><span class="op">−</span> 연봉의 <strong>3%</strong></div>
         <div class="line result"><span class="op">=</span> 넘긴 금액의 <span class="hl">15%</span>를 세금에서 깎아줘요</div>
       </div>
-      <p class="formula-note">산후조리원비는 출산 1회당 200만 원까지 인정돼요.</p>
+      <p class="formula-note">아기 병원비(6세 이하 한도 없음)와 산후조리원비(출산 1회당 200만 원)를 합쳐서 계산해요.</p>
     </div>
 
     <div class="panel">
@@ -653,27 +979,27 @@
     </div>
   </section>
 
-  <!-- ================= 03 ================= -->
-  <section class="section" id="step3">
+  <!-- ================= TIP 3 ================= -->
+  <section class="section tip" id="step3">
     <div class="section-head">
       <div>
-        <p class="step-label">03 <span>· 아기 이름 올리기</span></p>
-        <h2>아기 이름 한 줄로,<br>30만 원 + 매년 150만 원</h2>
+        <p class="step-label">팁 3 <span>· 아기 이름 올리기</span></p>
+        <h3 class="tip-title">아기 이름 한 줄로,<br>30만 원 + 매년 150만 원</h3>
       </div>
-      <button class="check-btn" data-card="step3" aria-label="3번 항목 확인 완료 표시" aria-pressed="false">✓</button>
+      <button type="button" class="check-btn" data-card="step3" aria-label="팁 3 확인 완료 표시" aria-pressed="false"></button>
     </div>
 
     <p class="prose">
-      회사에 내는 연말정산 서류(<strong>소득·세액공제 신고서</strong>)에 아기 이름을 꼭 올리세요. 두 가지가 따라와요.
+      회사에 내는 연말정산 서류(<strong>소득·세액공제 신고서</strong>)에 아기 이름을 꼭 올리세요. 출산 세액공제와 자녀 기본공제, 두 가지가 같이 따라와요.
     </p>
 
     <div class="panel">
       <div class="benefit">
         <div class="benefit-top">
-          <div class="benefit-name">출산·입양 세액공제<small>애 낳은 해에 딱 한 번</small></div>
+          <div class="benefit-name">출산·입양 세액공제<small>아기를 기본공제로 올린 부모만</small></div>
           <div class="benefit-amount">30만 원</div>
         </div>
-        <p class="benefit-desc">낼 세금에서 바로 빼줘요. 첫째 30만 · 둘째 50만 · 셋째 70만 원. 현금으로 주는 게 아니라 낼 세금을 깎아줘요.</p>
+        <p class="benefit-desc">애 낳은 해에 한 번, 낼 세금에서 바로 빼주는 돈이에요. 현금으로 주는 게 아니라 낼 세금을 깎아주는 거예요.</p>
       </div>
       <div class="benefit">
         <div class="benefit-top">
@@ -701,12 +1027,32 @@
 
     <div class="caution">
       <strong>여기서 실수하면 손해</strong>
-      부부가 같은 아기를 중복으로 올릴 수 없어요. 8~9살 넘은 아이에게 주는 자녀세액공제는 아직 아기에게는 해당 없어요.
+      부부가 같은 아기를 중복으로 올릴 수 없어요. 자녀세액공제는 9세부터라 아직 아기에게는 해당 없어요.
+    </div>
+  </section>
+
+  <!-- ================= OFFICIAL LINKS ================= -->
+  <section class="section" id="links">
+    <p class="step-label">공식 링크</p>
+    <h2>신청하러 가는 곳</h2>
+    <div class="link-panel">
+      <a class="link-row" href="https://www.hometax.go.kr" target="_blank" rel="noopener">
+        <span class="link-main">국세청 홈택스<small>연말정산 간소화 · 미성년자녀 자료 조회 신청</small></span>
+        <span class="link-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-row" href="https://ilovegohyang.go.kr" target="_blank" rel="noopener">
+        <span class="link-main">고향사랑e음<small>고향사랑기부 12월 31일 자정 마감</small></span>
+        <span class="link-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-row" href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener">
+        <span class="link-main">국세청 보도참고자료<small>2026.12.16 · 연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요</small></span>
+        <span class="link-go" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
   <footer class="footer">
-    2026년 귀속 기준 정리 · @j.woo.0416<br>
+    2026년 귀속 기준 정리 · 국세청 2026.12.16 보도참고자료 기준 · @j.woo.0416<br>
     실제 깎이는 세금은 개인별 상황에 따라 달라질 수 있어요.
   </footer>
 
@@ -759,7 +1105,42 @@
     }
     updateCalc(5000);
 
-    /* ---- Done check buttons (saved per section) ---- */
+    /* ---- 7-item checklist (saved per item) ---- */
+    var todoChecks = document.querySelectorAll('.todo-check');
+
+    function updateProgress() {
+      var done = 0;
+      for (var k = 0; k < todoChecks.length; k++) {
+        if (todoChecks[k].getAttribute('aria-pressed') === 'true') done++;
+      }
+      var fill = document.getElementById('progressFill');
+      var count = document.getElementById('progressCount');
+      if (fill) fill.style.width = Math.round(done / todoChecks.length * 100) + '%';
+      if (count) count.textContent = done;
+    }
+
+    for (var t = 0; t < todoChecks.length; t++) {
+      (function (btn) {
+        var key = 'yearend2026_' + btn.dataset.item;
+        var card = btn.closest('.todo');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (err) {}
+        if (saved === '1') {
+          btn.setAttribute('aria-pressed', 'true');
+          if (card) card.classList.add('is-done');
+        }
+        btn.addEventListener('click', function () {
+          var now = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', now ? 'true' : 'false');
+          if (card) card.classList.toggle('is-done', now);
+          try { localStorage.setItem(key, now ? '1' : '0'); } catch (err) {}
+          updateProgress();
+        });
+      })(todoChecks[t]);
+    }
+    updateProgress();
+
+    /* ---- Done check buttons on tips (saved per section) ---- */
     function setChecked(btn, on) {
       btn.classList.toggle('checked', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
