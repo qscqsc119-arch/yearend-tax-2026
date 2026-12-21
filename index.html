@@ -197,7 +197,6 @@
     background: var(--surface);
     border-radius: 18px;
     padding: 20px 18px 20px 20px;
-    transition: opacity 0.2s ease;
   }
   .todo-head {
     display: flex;
@@ -253,11 +252,13 @@
     border-color: var(--accent);
     color: #FFFFFF;
   }
-  .todo.is-done { opacity: 0.68; }
   .todo.is-done .todo-title {
+    color: var(--muted);
     text-decoration: line-through;
     text-decoration-color: var(--hairline-strong);
   }
+  .todo.is-done .todo-num { color: var(--muted); }
+  .todo.is-done .todo-fig { color: var(--muted); }
   .todo-fig {
     margin-top: 12px;
     font-size: 26px;
